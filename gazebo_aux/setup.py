@@ -36,6 +36,7 @@ setup(
             'simon = gazebo_aux.simon:main',
             'marcador_quadrilha = gazebo_aux.marcador_quadrilha:main',
             'comandante = gazebo_aux.comandante:main',
+            'central_af = gazebo_aux.central_af:main',
         ],
     },
 )

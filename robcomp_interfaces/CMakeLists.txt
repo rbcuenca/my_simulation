@@ -29,6 +29,8 @@ set(msg_files
   "msg/Quadrilha.msg"
   "msg/ComandanteMSG.msg"
   "msg/RoboMSG.msg"
+  "msg/CentralAFMSG.msg"
+  "msg/RoboAFMSG.msg"
 )
 
 set(action_files

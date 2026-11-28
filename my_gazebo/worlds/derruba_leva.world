@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<!--
+  AF 2026.2 - Q2 Derruba e Leva (mapa 1)
+
+  Robo nasce no centro (0, 0), virado para +x.
+  Creepers a 1,5 m do centro, a cada 120 graus:
+    vermelho:   0 graus  ( 1.50,  0.00)
+    verde:    120 graus  (-0.75,  1.30)
+    azul:     240 graus  (-0.75, -1.30)
+  Areas no chao (0,6 m x 0,6 m, sem colisao) a 3,0 m do centro, entre os creepers:
+    magenta:   60 graus  ( 1.50,  2.60)
+    ciano:    180 graus  (-3.00,  0.00)
+    amarelo:  300 graus  ( 1.50, -2.60)
+-->
+<sdf version="1.6">
+  <world name="default">
+
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <scene>
+      <shadows>false</shadows>
+    </scene>
+
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose frame=''>0 0 11.0 0 1.5138 0</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+
+    <physics type="ode">
+      <real_time_update_rate>1000.0</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>150</iters>
+          <precon_iters>0</precon_iters>
+          <sor>1.400000</sor>
+          <use_dynamic_moi_rescaling>1</use_dynamic_moi_rescaling>
+        </solver>
+        <constraints>
+          <cfm>0.00001</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>2000.000000</contact_max_correcting_vel>
+          <contact_surface_layer>0.01000</contact_surface_layer>
+        </constraints>
+      </ode>
+    </physics>
+
+    <!-- Creepers -->
+    <include>
+      <uri>model://Creepers/creeper_vermelho_11</uri>
+      <pose>1.50 0.00 0.00 0 0 3.1416</pose>
+    </include>
+
+    <include>
+      <uri>model://Creepers/creeper_verde_10</uri>
+      <pose>-0.75 1.30 0.00 0 0 -1.0472</pose>
+    </include>
+
+    <include>
+      <uri>model://Creepers/creeper_azul_10</uri>
+      <pose>-0.75 -1.30 0.00 0 0 1.0472</pose>
+    </include>
+
+    <!-- Areas no chao: so visual, o robo passa por cima -->
+    <model name="area_magenta">
+      <static>true</static>
+      <pose>1.50 2.60 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 0.002</size></box></geometry>
+          <material>
+            <ambient>1 0 1 1</ambient>
+            <diffuse>1 0 1 1</diffuse>
+            <emissive>0.4 0 0.4 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="area_ciano">
+      <static>true</static>
+      <pose>-3.00 0.00 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 0.002</size></box></geometry>
+          <material>
+            <ambient>0 1 1 1</ambient>
+            <diffuse>0 1 1 1</diffuse>
+            <emissive>0 0.4 0.4 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="area_amarelo">
+      <static>true</static>
+      <pose>1.50 -2.60 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 0.002</size></box></geometry>
+          <material>
+            <ambient>1 1 0 1</ambient>
+            <diffuse>1 1 0 1</diffuse>
+            <emissive>0.4 0.4 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

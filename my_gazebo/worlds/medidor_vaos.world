@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<!--
+  AF 2026.2 - Q1 Medidor de Vaos (mapa 1)
+
+  Robo nasce em (0, 0), virado para +x. Parede lateral a esquerda (y = +0.6),
+  com 3 vaos, e parede a frente no fim do percurso.
+
+  Trechos de parede (x inicial -> x final):
+    trecho 1: -0.50 -> 0.80
+    trecho 2:  1.50 -> 2.40
+    trecho 3:  2.92 -> 3.92
+    trecho 4:  4.80 -> 6.50 (encosta na parede a frente)
+  Vaos (gabarito):
+    vao 1: 0.80 -> 1.50 = 0.70 m
+    vao 2: 2.40 -> 2.92 = 0.52 m
+    vao 3: 3.92 -> 4.80 = 0.88 m  (maior)
+  Parede a frente: face em x = 6.50 (robo deve parar perto de x = 6.00)
+-->
+<sdf version="1.6">
+  <world name="default">
+
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <scene>
+      <shadows>false</shadows>
+    </scene>
+
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose frame=''>3.0 -0.5 9.0 0 1.5138 0</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+
+    <physics type="ode">
+      <real_time_update_rate>1000.0</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>150</iters>
+          <precon_iters>0</precon_iters>
+          <sor>1.400000</sor>
+          <use_dynamic_moi_rescaling>1</use_dynamic_moi_rescaling>
+        </solver>
+        <constraints>
+          <cfm>0.00001</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>2000.000000</contact_max_correcting_vel>
+          <contact_surface_layer>0.01000</contact_surface_layer>
+        </constraints>
+      </ode>
+    </physics>
+
+    <model name="parede_vaos">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+
+      <!-- trecho 1: x -0.50 -> 0.80 (1.30 m) -->
+      <link name="trecho_1">
+        <pose>0.15 0.6 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>1.30 0.1 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.30 0.1 0.5</size></box></geometry>
+          <material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+
+      <!-- trecho 2: x 1.50 -> 2.40 (0.90 m) -->
+      <link name="trecho_2">
+        <pose>1.95 0.6 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>0.90 0.1 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.90 0.1 0.5</size></box></geometry>
+          <material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+
+      <!-- trecho 3: x 2.92 -> 3.92 (1.00 m) -->
+      <link name="trecho_3">
+        <pose>3.42 0.6 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>1.00 0.1 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.00 0.1 0.5</size></box></geometry>
+          <material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+
+      <!-- trecho 4: x 4.80 -> 6.50 (1.70 m, encosta na parede a frente) -->
+      <link name="trecho_4">
+        <pose>5.65 0.6 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>1.70 0.1 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.70 0.1 0.5</size></box></geometry>
+          <material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+
+      <!-- parede a frente: face em x = 6.50, de y -1.5 a 1.5 -->
+      <link name="parede_frente">
+        <pose>6.55 0 0.25 0 0 0</pose>
+        <collision name="collision">
+          <geometry><box><size>0.1 3.0 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.1 3.0 0.5</size></box></geometry>
+          <material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.4 0.4 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
