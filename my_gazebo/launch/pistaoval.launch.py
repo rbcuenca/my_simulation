@@ -38,6 +38,12 @@ from launch.substitutions import LaunchConfiguration
 # X = random.choice([3.04, -3.04])
 # yaw = random.choice([0, 3.14])
 
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.realpath(__file__)))
+import gazebo_seguro  # noqa: E402
+
+
 def generate_launch_description():
     launch_file_dir = os.path.join(get_package_share_directory('my_gazebo'), 'launch')
     pkg_gazebo_ros = get_package_share_directory('gazebo_ros')
@@ -99,7 +105,7 @@ def generate_launch_description():
     )
 
 
-    ld = LaunchDescription()
+    ld = LaunchDescription(gazebo_seguro.acoes())
 
     # Add the commands to the launch description
     ld.add_action(gzserver_cmd)
