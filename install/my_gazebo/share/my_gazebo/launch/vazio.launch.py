@@ -1,1 +1,0 @@
-/home/cuenca/colcon_ws/src/my_simulation/my_gazebo/launch/vazio.launch.py

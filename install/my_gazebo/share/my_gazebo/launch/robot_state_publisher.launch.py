@@ -1,1 +1,0 @@
-/home/cuenca/colcon_ws/src/my_simulation/my_gazebo/launch/robot_state_publisher.launch.py

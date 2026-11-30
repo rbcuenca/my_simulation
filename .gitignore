@@ -212,3 +212,8 @@ gazebo_aux/share/gazebo_aux/gazebo_aux/yolov8n.pt
 gazebo_aux/gazebo_aux/__pycache__/*
 *.pyc
 tmp/
+
+# Artefatos do colcon: so devem existir na raiz do workspace (~/colcon_ws)
+build/
+install/
+log/

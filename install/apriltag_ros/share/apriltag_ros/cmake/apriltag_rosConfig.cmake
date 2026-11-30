@@ -1,1 +1,0 @@
-/home/cuenca/colcon_ws/src/my_simulation/build/apriltag_ros/ament_cmake_core/apriltag_rosConfig.cmake
