@@ -35,11 +35,10 @@ def generate_launch_description():
     launch_file_dir = os.path.join(get_package_share_directory('my_gazebo'), 'launch')
     pkg_gazebo_ros = get_package_share_directory('gazebo_ros')
 
-    gazebo_aux_dir = os.path.join(get_package_share_directory('gazebo_aux'), 'launch')
-
     use_sim_time = LaunchConfiguration('use_sim_time', default='true')
     x_pose = LaunchConfiguration('x_pose', default='0.0')
     y_pose = LaunchConfiguration('y_pose', default='0.0')
+    yaw_pose = LaunchConfiguration('yaw_pose', default='0.0')
 
     world = os.path.join(
         get_package_share_directory('my_gazebo'),
@@ -73,13 +72,23 @@ def generate_launch_description():
         ),
         launch_arguments={
             'x_pose': x_pose,
-            'y_pose': y_pose
+            'y_pose': y_pose,
+            'yaw_pose': yaw_pose
         }.items()
     )
+    # pacote relativo a deteccoes - AprilTag e Yolo
+    gazebo_aux_cmd_dir = os.path.join(get_package_share_directory('gazebo_aux'), 'launch')
+    deteccoes = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(gazebo_aux_cmd_dir, 'deteccoes.launch.py')
+        ),
+        launch_arguments={'use_sim_time': use_sim_time}.items()
+    )
 
+    # Central da AF 2026.2 (Q2 - Derruba e Leva)
     central_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(gazebo_aux_dir, 'central_af.launch.py')
+            os.path.join(gazebo_aux_cmd_dir, 'central_af.launch.py')
         )
     )
 
@@ -91,7 +100,10 @@ def generate_launch_description():
     ld.add_action(robot_state_publisher_cmd)
     ld.add_action(spawn_turtlebot_cmd)
 
-    # Central da AF 2026.2 (Derruba e Leva)
+    # launchdescription do deteccoes - AprilTag e Yolo
+    ld.add_action(deteccoes)
+
+    # Central da AF 2026.2 (Q2 - Derruba e Leva)
     ld.add_action(central_cmd)
 
     return ld
