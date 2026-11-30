@@ -3,8 +3,6 @@
 1. Antes de abrir, mata gzserver/gzclient que tenham sobrado de uma
    simulacao anterior (senao o novo gzserver nao sobe e a janela mostra
    o mundo antigo).
-2. Fechar a janela do Gazebo encerra o launch inteiro (gui_required),
-   para nao deixar gzserver orfao rodando.
 
 Uso no launch:  ld = LaunchDescription(gazebo_seguro.acoes())
 """
@@ -15,7 +13,7 @@ import subprocess
 import time
 from urllib.parse import urlparse
 
-from launch.actions import LogInfo, OpaqueFunction, SetLaunchConfiguration
+from launch.actions import LogInfo, OpaqueFunction
 
 
 def _porta_gazebo():
@@ -46,6 +44,5 @@ def _limpa_gazebo_antigo(context):
 
 def acoes():
     return [
-        SetLaunchConfiguration('gui_required', 'true'),
         OpaqueFunction(function=_limpa_gazebo_antigo),
     ]
