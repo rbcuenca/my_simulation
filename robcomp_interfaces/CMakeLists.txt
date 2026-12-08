@@ -31,6 +31,7 @@ set(msg_files
   "msg/RoboMSG.msg"
   "msg/CentralAFMSG.msg"
   "msg/RoboAFMSG.msg"
+  "msg/ComandoSubMSG.msg"
 )
 
 set(action_files
